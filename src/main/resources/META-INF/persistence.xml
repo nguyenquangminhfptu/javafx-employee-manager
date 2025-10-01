@@ -2,6 +2,7 @@
 <persistence xmlns="https://jakarta.ee/xml/ns/persistence" version="3.0">
     <persistence-unit name="demoJavaFX2" transaction-type="RESOURCE_LOCAL">
         <class>org.devnqminh.demojavafx2.pojo.Employee</class>
+        <class>org.devnqminh.demojavafx2.pojo.Department</class>
 
         <!-- Thêm các entity khác nếu có -->
 

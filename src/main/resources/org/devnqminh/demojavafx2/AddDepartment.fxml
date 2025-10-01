@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" alignment="CENTER" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.devnqminh.demojavafx2.AddDepartmentController"
+      prefWidth="300" prefHeight="150">
+    <Label text="Add New Department"/>
+    <TextField fx:id="deptNameField" promptText="Department name" prefWidth="200"/>
+    <Button text="Save" onAction="#saveDepartment"/>
+</VBox>

@@ -25,18 +25,21 @@ public class EmployeeDao {
             em.remove(emp);
         }
         em.getTransaction().commit();
+        em.close();
     }
     public void updateEmployee(Employee employee) {
         EntityManager em = emf.createEntityManager();
         em.getTransaction().begin();
         em.merge(employee);
         em.getTransaction().commit();
+        em.close();
     }
 
     public List<Employee> getAllEmployees() {
         EntityManager em = emf.createEntityManager();
-        List<Employee> list = em.createNativeQuery("SELECT * FROM employees", Employee.class)
-                .getResultList();
+        List<Employee> list = em.createQuery(
+                "SELECT e FROM Employee e LEFT JOIN FETCH e.department", Employee.class
+        ).getResultList();
         em.close();
         return list;
     }
